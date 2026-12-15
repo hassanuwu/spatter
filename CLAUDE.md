@@ -39,6 +39,10 @@ Musa can change your role at any time by saying so.
 5. How wrong it is, and when (`accuracy.py`)
 6. The 3D page (`docs/`): how a point in a room becomes a spot on a flat screen (`scene.js`)
 
+## Links
+- **Repo:** https://github.com/hassanuwu/spatter
+- **Live page:** https://hassanuwu.github.io/spatter/ (GitHub Pages, updates from `docs/` on every push to `main`)
+
 ## Plan
 - **Done:** step 1, the simulator and the finder. Step 2, the 3D page in `docs/`: plain HTML, CSS and JavaScript, no libraries.
   `engine.js`, `simulate.js` and `find_source.js` are twins of the Python files: change both, `test_twin.py` compares them.

@@ -6,8 +6,11 @@ Throw green drops at a wall, look only at the stains, and find the point in the 
 
 This is a physics and learning project, not a forensic tool. So far it works on simulated drops.
 
+**[Try it in your browser](https://hassanuwu.github.io/spatter/)**
+
 ## See it in 3D
 Throw the drops, watch the program trace them back, and compare curved paths with straight strings.
+To run it on your own computer:
 
 ```
 python -m http.server 8124 --directory docs
