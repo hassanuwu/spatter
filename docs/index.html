@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Where did the drops come from?</title>
+    <meta name="description" content="Throw green drops at a wall and watch a program trace them back to the point they came from." />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="page.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Where did the drops come from?</h1>
+      <p>Fifty green drops hit a wall. The program sees only the stains, and looks for the point in the air they came from.</p>
+    </header>
+
+    <main>
+      <canvas id="scene" tabindex="0" role="img" aria-label="3D view of the wall, the stains and the traced paths. Turn it with the arrow keys or by dragging."></canvas>
+
+      <div class="row">
+        <button id="find" class="primary">Find the source</button>
+        <button id="throw">New throw</button>
+        <fieldset>
+          <legend>Trace</legend>
+          <label><input type="radio" name="paths" value="curved" checked />Curved paths</label>
+          <label><input type="radio" name="paths" value="straight" />Straight strings</label>
+        </fieldset>
+        <fieldset id="views">
+          <legend>View</legend>
+          <button data-yaw="38" data-pitch="14">3D</button>
+          <button data-yaw="0" data-pitch="0">Front</button>
+          <button data-yaw="90" data-pitch="0">Side</button>
+        </fieldset>
+        <div class="speed">
+          <label for="speed">Drop speed</label>
+          <input id="speed" type="range" min="3" max="9" step="1" value="5" />
+          <output id="speed-value" for="speed"></output>
+        </div>
+      </div>
+
+      <dl>
+        <div><dt>Round</dt><dd id="round"></dd></div>
+        <div><dt>Speed it found</dt><dd id="found-speed"></dd></div>
+        <div><dt>Miss with curved paths</dt><dd id="curved"></dd></div>
+        <div><dt>Miss with straight strings</dt><dd id="straight"></dd></div>
+      </dl>
+
+      <section>
+        <p>A drop that hits straight on leaves a circle. At an angle it leaves a longer oval. The shape of each oval tells the program which way its drop was flying.</p>
+        <p>The program guesses a point, checks how well it explains the ovals, and moves the guess a little closer, 400 times. It also learns how much gravity bends the paths.</p>
+        <p>Straight strings ignore gravity, so they usually meet too high. Try both on the same throw, then try slower drops.</p>
+        <p>This is a simulation for learning, not a forensic tool. Stains are drawn larger than life.</p>
+      </section>
+    </main>
+  </body>
+</html>

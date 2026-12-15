@@ -28,7 +28,8 @@ Musa can change your role at any time by saying so.
 ## Commands (Windows: use `py`, not `python`)
 - `py demo.py` throws one flick, finds the source and saves `result.png` (`py demo.py 7` picks another secret source)
 - `py accuracy.py` measures the error on many secret sources
-- `py -m unittest` runs the tests
+- `py -m unittest` runs the tests (needs Node)
+- `py -m http.server 8124 --directory docs` runs the 3D page at http://localhost:8124
 
 ## Lessons
 1. From drop to oval: why a round drop leaves a long stain, and why width / length gives the angle (`simulate.py`)
@@ -36,9 +37,11 @@ Musa can change your role at any time by saying so.
 3. The finder: guess, compare, gradient, small step (`find_source.py`)
 4. Why it learns the bend of the path and not the speed
 5. How wrong it is, and when (`accuracy.py`)
+6. The 3D page (`docs/`): how a point in a room becomes a spot on a flat screen (`scene.js`)
 
 ## Plan
-- **Done:** step 1, the simulator and the finder.
-- **Next:** step 2, a 3D page. Step 3, ovals from a real photo of green paint. Step 4, compare with a measured spot.
+- **Done:** step 1, the simulator and the finder. Step 2, the 3D page in `docs/`: plain HTML, CSS and JavaScript, no libraries.
+  `engine.js`, `simulate.js` and `find_source.js` are twins of the Python files: change both, `test_twin.py` compares them.
+- **Next:** step 3, ovals from a real photo of green paint. Step 4, compare with a measured spot.
 - **Decided:** drops of one flick are treated as equally fast. Without that the stains cannot give the height, only an upper limit.
 - **Tried and rejected:** learning the speed itself. From a bad first guess it got stuck and missed by 50 cm.

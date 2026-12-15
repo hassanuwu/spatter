@@ -6,6 +6,16 @@ Throw green drops at a wall, look only at the stains, and find the point in the 
 
 This is a physics and learning project, not a forensic tool. So far it works on simulated drops.
 
+## See it in 3D
+Throw the drops, watch the program trace them back, and compare curved paths with straight strings.
+
+```
+python -m http.server 8124 --directory docs
+```
+
+Then open http://localhost:8124. The page is plain JavaScript without libraries, and a test checks that it finds
+the same source as the Python code.
+
 ## How it works
 1. **An oval is a clue.** A drop that hits straight on leaves a circle. At an angle it leaves a longer oval.
    Width divided by length gives the angle, and the long side gives the line it travelled along.
@@ -44,5 +54,5 @@ pip install matplotlib
 python demo.py        # one flick, saves result.png
 python demo.py 7      # another secret source
 python accuracy.py    # the table above, takes about 4 minutes
-python -m unittest
+python -m unittest    # needs Node for the 3D page tests
 ```
